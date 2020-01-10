@@ -1,8 +1,11 @@
 # Introduction
 This page outlines the changes made with each Convergence Release.
 
+# Releases
 
-## 1.0.0-rc.4 (Jan 3, 2020) 
+* [1.0.0-rc.4 (Jan 3, 2020)](#1.0.0-rc.4-(Jan-3,-2020))
+
+## 1.0.0-rc.4 (Jan 3, 2020)
 [1.0.0-rc.4 Release Milestone](https://github.com/convergencelabs/convergence-project/milestone/2?closed=1)
 
 ### Enhancements

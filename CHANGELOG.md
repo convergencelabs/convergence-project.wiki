@@ -2,9 +2,68 @@
 This page outlines the changes made with each Convergence Release.
 
 # Releases
-
+* [1.0.0-rc.6 (May 16, 2020)](#100-rc6-may-16-2020)
 * [1.0.0-rc.5 (Jan 19, 2020)](#100-rc5-jan-19-2020)
 * [1.0.0-rc.4 (Jan 3, 2020)](#100-rc4-jan-3-2020)
+
+
+## 1.0.0-rc.6 (May 16, 2020)
+[1.0.0-rc.6 Release Milestone](https://github.com/convergencelabs/convergence-project/milestone/5?closed=1)
+
+### Enhancements
+#### General
+  * **Allow searching for chats ([#106](https://github.com/convergencelabs/convergence-project/issues/106))**: The client and server were updated to allow searching for chats.
+  * **Upgrade Akka to 2.6.x ([#91](https://github.com/convergencelabs/convergence-project/issues/91))**: Akka was upgraded from 2.5.x to 2.6.x.
+
+#### Server
+  * **Add HTTP health check endpoints ([#99](https://github.com/convergencelabs/convergence-project/issues/99))**: A `/health` endpoint was added to the REST and Realtime APIs to facilitate cloud health checks.
+  * **Move the /apiKey under the `/user/` path (`BREAKING`) ([#92](https://github.com/convergencelabs/convergence-project/issues/92))**: The 'apiKeys' rest endpoint was relocated under `/user/` for consistency.
+
+#### Client
+  * **Support getting multiple chats at once ([#112](https://github.com/convergencelabs/convergence-project/issues/112))**: The ChatService `get`, `exists`, and `direct` methods have ben enhanced to allow for multiple chats.
+  * **Rename `ReferenceChangedEvent` to `ReferenceSetEvent` (`BREAKING`) ([#120](https://github.com/convergencelabs/convergence-project/issues/120))**: The ModelReference `ReferenceChangedEvent` was renamed to `ReferenceSetEvent`.
+  * **`Chat.send()` should return meta data ([#110](https://github.com/convergencelabs/convergence-project/issues/110))**: The `Chat.send()` method now returns the event number and timestamp.
+  * **Add joined to IChatInfo ([#107](https://github.com/convergencelabs/convergence-project/issues/107))**: A `joined` field was added to the IChatInfo interface.
+  * **Rename `ChannelCreatedHistoryEntry` to `CreatedChatHistoryEntry` (`BREAKING`) ([#108](https://github.com/convergencelabs/convergence-project/issues/108))**: The Chat `ChannelCreatedHistoryEntry` was renamed to `CreatedChatHistoryEntry`.
+
+#### Admin Console
+  * **Allow viewing chat info and events ([#85](https://github.com/convergencelabs/convergence-project/issues/85))**: A new screen was added to allow viewing of chat info and events from the Admin Console.
+
+### Bug Fixes
+#### General
+  * **Prevent sharing / unsharing reference multiple times ([#121](https://github.com/convergencelabs/convergence-project/issues/121))**: Both the client and server allowed a reference to be shared / unshared multiple times which lead to errors on the receiving clients.
+  * **Convergence User Permissions ignored ([#87](https://github.com/convergencelabs/convergence-project/issues/87))**: Both the client and server were not enforcing Convergence User Permissions.
+  * **User should not be able to edit their own server role ([#97](https://github.com/convergencelabs/convergence-project/issues/98))**: A user could remove their own server role which could leave a server with no admin.
+  * **User should not be able to edit their own domain permissions ([#97](https://github.com/convergencelabs/convergence-project/issues/97))**: A user could remove their own domain permissions which could leave a domain with no owner.
+
+#### Server
+  * **Serialization error during model reconnect ([#126](https://github.com/convergencelabs/convergence-project/issues/126))**: When multiple clients were reconnecting a model a Java Serialization error in Akka could occur.
+  * **Chat Room shutdown can cause Database error ([#122](https://github.com/convergencelabs/convergence-project/issues/122))**: The ChatActor releases the persistence provider before removing members in chat room during shutdown.
+  * **Exception thrown on Chat mark seen ([#117](https://github.com/convergencelabs/convergence-project/issues/117))**: The server would throw an exception when chat events were marked seen by a client.
+  * **Server incorrectly responds to chat join request ([#113](https://github.com/convergencelabs/convergence-project/issues/113))**: The server was responding to the GetJoinedChatsRequestMessage with a GetChatsResponse.
+  * **Database error in UserSessionTokenStore ([#104](https://github.com/convergencelabs/convergence-project/issues/104))**: In a distributed database, optimistic locking errors would arise when validating session tokens.
+  * **User roles not deleted with domain ([#101](https://github.com/convergencelabs/convergence-project/issues/101))**: When deleting a domain the corresponding user roles were not deleted, causing issues with future login.
+  * **CORS headers left off rejected HTTP requests ([#100](https://github.com/convergencelabs/convergence-project/issues/100))**: When an HTTP request was rejected (e.g. 404) the CORS headers were not added.
+  * **User not set as domain owner ([#96](https://github.com/convergencelabs/convergence-project/issues/96))**: The user that creates a domain should be set as the owner of that domain.
+  * **Namespace permissions ignored in REST API ([#95](https://github.com/convergencelabs/convergence-project/issues/95))**: The REST API was not authorizing users based on their namespace permissions, preventing users from seeing domains in their namespace.
+  * **Domain `Developer` role ignored ([#93](https://github.com/convergencelabs/convergence-project/issues/93))**: A user that had `Developer` permissions on a Domain could not see that domain.
+  * **Non admins could make REST calls for UserRoles ([#94](https://github.com/convergencelabs/convergence-project/issues/94))**: The REST endpoint for UserRoles would allow any authenticated user, instead of only admins.
+  * **Clustered database initialization ([#89](https://github.com/convergencelabs/convergence-project/issues/89))**: Multiple instances in a clustered environment might try to concurrently bootstrap the convergence database.
+
+#### Admin Console
+  * **Toasters for user operations incorrect ([#88](https://github.com/convergencelabs/convergence-project/issues/88))**: The toasters for user operations mentioned "namespaces" instead of "users".
+
+#### Client
+  * **Dispose of detached model references ([#125](https://github.com/convergencelabs/convergence-project/issues/125))**: Model references are now properly disposed when their corresponding model element is detached.
+  * **LogLevel.SILENT results in tracing ([#124](https://github.com/convergencelabs/convergence-project/issues/124))**: Setting the log level to LogLevel.SILENT behaved as if the level was LogLevel.TRACE.
+  * **LocalModelReference always calls unshare on dispose ([#123](https://github.com/convergencelabs/convergence-project/issues/123))**: A local reference should only unshare on dispose if it is shared.
+  * **Missing event for chat events marked seen ([#115](https://github.com/convergencelabs/convergence-project/issues/115))**: No event was being emitted when the client received notification that a remote user had marked messages as seen.
+  * **Exception in ChatService.joined() when not joined ([#114](https://github.com/convergencelabs/convergence-project/issues/114))**: An exception was thrown when calling ChatService.joined() if the user was not joined to any chats.
+  * **Incorrect callbacks for Object / Array iteration methods ([#119](https://github.com/convergencelabs/convergence-project/issues/119))**: The iteration methods in RealTimeObject / RealTimeArray incorrectly had the index / key parameter as optional
+  * **Activity participants not updated before joined event emitted ([#118](https://github.com/convergencelabs/convergence-project/issues/118))**: Activity participants were being updated AFTER the ActivitySessionJoinedEvent was emitted.
+  * **ConvergenceSocket error when reconnecting ([#116](https://github.com/convergencelabs/convergence-project/issues/116))**: Due to a non-cleared timeout, an innocuous socket error was being thrown on reconnect.
+  * **Getting info for chat with no members throws Error ([#103](https://github.com/convergencelabs/convergence-project/issues/103))**: When getting the info of a Chat with no current members, an Error as thrown due to a undefined protobuf field.
+  * **Calling removeListeners on a ConvergenceEventEmitter throws an error ([#84](https://github.com/convergencelabs/convergence-project/issues/84))**: This class now checks to see if there are actually listeners before trying to remove them.
 
 ## 1.0.0-rc.5 (Jan 19, 2020)
 [1.0.0-rc.5 Release Milestone](https://github.com/convergencelabs/convergence-project/milestone/1?closed=1)
@@ -33,7 +92,7 @@ This page outlines the changes made with each Convergence Release.
   * **Default config file is now correct ([#48](https://github.com/convergencelabs/convergence-project/issues/48))**: The default value of the config file was pointing to the wrong place.
   * **Scallop Help not displayed ([#51](https://github.com/convergencelabs/convergence-project/issues/51))**: Command line help was not being displayed.
   * **CLI application name was wrong ([#50](https://github.com/convergencelabs/convergence-project/issues/50))**: When launching the server, the name was wrong.
-  
+
 #### Admin Console
   * **Collection pagination is fixed ([#75](https://github.com/convergencelabs/convergence-project/issues/75))**: Pagination in the collection screen is now working.
   * **Chat pagination is fixed ([#73](https://github.com/convergencelabs/convergence-project/issues/73))**: Pagination in the chat screen is now working.
@@ -57,7 +116,7 @@ This page outlines the changes made with each Convergence Release.
 [1.0.0-rc.4 Release Milestone](https://github.com/convergencelabs/convergence-project/milestone/2?closed=1)
 
 ### Enhancements
-#### General 
+#### General
   * **Experimental offline support ([#6](https://github.com/convergencelabs/convergence-project/issues/6))**: Initial API to support offline editing of real time models.
 
 #### Server

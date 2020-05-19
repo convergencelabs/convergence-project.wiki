@@ -8,9 +8,9 @@ This page outlines the high level feature Road Map for the next several releases
 ## Next Release
   * **Bug Fixes**: Bug fixes and feedback from the community.
   * **Experimental Rich Text Support**: Basic rich text support for editors like Quill, Draft, etc.
+  * **Database Upgrade Support**: Automated upgrade of the backing database when Convergence is upgraded.
 
 ## Next Few Months
-  * **Database Upgrade Support**: Automated upgrade of the backing database when Convergence is upgraded.
   * **API Clean Up**: The API will be thoroughly scrubbed for consistency. This may involve minor breaking changes, prior to 1.0.0.
   * **Model Web Hooks**: The ability for the server to initialize and save a model by making a REST call to an external system.
   * **Presence System Scalability**: Refactoring of the server side Presence subsystem to make it more scalable.

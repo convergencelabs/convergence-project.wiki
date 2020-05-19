@@ -5,15 +5,12 @@ This page outlines the high level feature Road Map for the next several releases
 
 [See here](https://github.com/convergencelabs/convergence-project/milestones) for the most up-to-date information on where issues are bucketed and when they are slated for release.
 
-
 ## Next Release
-  * **Bug Fixes**: Bug fixes primarily related to new functionality, open sourcing, and feedback from the community.
-  * **Open Sourcing**: We will be open sourcing more components and infrastructure.
-  * **Maven Central**: Artifacts will be posted to Sonatype and Maven Central repositories. 
+  * **Bug Fixes**: Bug fixes and feedback from the community.
+  * **Experimental Rich Text Support**: Basic rich text support for editors like Quill, Draft, etc.
 
 ## Next Few Months
   * **Database Upgrade Support**: Automated upgrade of the backing database when Convergence is upgraded.
-  * **Experimental Rich Text Support**: Basic rich text support for editors like Quill, Draft, etc.
   * **API Clean Up**: The API will be thoroughly scrubbed for consistency. This may involve minor breaking changes, prior to 1.0.0.
   * **Model Web Hooks**: The ability for the server to initialize and save a model by making a REST call to an external system.
   * **Presence System Scalability**: Refactoring of the server side Presence subsystem to make it more scalable.
@@ -27,9 +24,12 @@ This page outlines the high level feature Road Map for the next several releases
   * **Stable Rich Text Support**: Complex rich text support for editors like CKEditor 5.
   * **Local Undo Support**: The ability to undo local actions, in the face of remote changes.
   * **Stable Offline Support**: (bug fixes, multi-tab support, ect.).
+  * **Performance and Scalability**: Making Convergence more efficient and ensuring predictably horizontal scalability.
 
 ## Backlog
-  * **Database Abstraction Layer**: the ability to use other databases to back Convergence. Current thoughts include PostgreSQL and MongoDB.
+  * **Database Abstraction Layer**: the ability to use other databases to back Convergence. Current thoughts include dgraph, PostgreSQL and MongoDB.
+  * **Passthrough Mode**: The ability to handle models that do not exist on the server.
+  * **Non-In-Memory Mode**: Currently all open models are held in memory, we will implement that ability to operate on models that are not in memory.
   * **Model Schema**: The ability to define the structure of the models in a particular collection.
   * **Model Permissions**: Granular definition of read / write access to data within a model.
   * **Model Links**: The ability have a property in one model that points to another model.

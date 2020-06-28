@@ -7,10 +7,16 @@ This page outlines the high level feature Road Map for the next several releases
 
 ## Next Release
   * **Bug Fixes**: Bug fixes and feedback from the community.
+  * **Offline Improvements**: Adding more events to the offline system for better monitoring of progress.
+  * **Akka Stability and Efficiency**:
+    * Replacing java serialization with CBOR in Akka
+    * Migrating to Akka Typed for better type safety
+    * Using the new split brain resolver rather than auto-downing which should not be used in production. 
+ 
+
+## Next Few Releases
   * **Experimental Rich Text Support**: Basic rich text support for editors like Quill, Draft, etc.
   * **Database Upgrade Support**: Automated upgrade of the backing database when Convergence is upgraded.
-
-## Next Few Months
   * **API Clean Up**: The API will be thoroughly scrubbed for consistency. This may involve minor breaking changes, prior to 1.0.0.
   * **Model Web Hooks**: The ability for the server to initialize and save a model by making a REST call to an external system.
   * **Presence System Scalability**: Refactoring of the server side Presence subsystem to make it more scalable.

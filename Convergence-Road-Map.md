@@ -22,6 +22,7 @@ This page outlines the high level feature Road Map for the next several releases
   * **Presence System Scalability**: Refactoring of the server side Presence subsystem to make it more scalable.
 
 ## 1.0.0
+  * **Documentation**: The documentation will be overhauled and greatly improved.
   * **Convergence CLI**: An update to the Convergence CLI which can be used to automate many convergence actions. 
   * **REST API Documentation**: Documentation for the REST API, likely using the Open API spec.
   * **Helm Chart**: An official Helm Chart for Convergence

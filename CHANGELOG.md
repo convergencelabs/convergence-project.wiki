@@ -24,7 +24,6 @@ This page outlines the changes made with each Convergence Release.
   * **Make all timeouts configurable ([#141](https://github.com/convergencelabs/convergence-project/issues/141))**: Remove hard coded time outs.
   * **Improve Akka Message Serialization ([#77](https://github.com/convergencelabs/convergence-project/issues/77))**: The server migrated from Java Serialization to Jackson CBOR.
   * **Updated to Typed Actor ([#131](https://github.com/convergencelabs/convergence-project/issues/131))**: The actor system was refactored to use the new Typed Actors.
-  * **No permissions on /config REST endpoint ([#134](https://github.com/convergencelabs/convergence-project/issues/134))**: Any user could post to /config.
 
 #### Client
   * **New offline model synchronization events ([#152](https://github.com/convergencelabs/convergence-project/issues/152))**: `(BREAKING)`` Several events we added to allow for better monitoring of offline model synchronization.
@@ -46,6 +45,7 @@ This page outlines the changes made with each Convergence Release.
   * **Race condition creating resource ids ([#147](https://github.com/convergencelabs/convergence-project/issues/147))**: Conflicting model resource ids could be created due to a threading issue.
   * **Opening model could mis-order messages ([#129](https://github.com/convergencelabs/convergence-project/issues/129))**: If a model was opened while it was being edited, operation messages could come before the open reply.
   * **Can't change Convergence user's role ([#132](https://github.com/convergencelabs/convergence-project/issues/132))**: The server was effectively ignoring calls to change a users role.
+  * **No permissions on /config REST endpoint ([#134](https://github.com/convergencelabs/convergence-project/issues/134))**: Any user could post to /config.
 
 #### Admin Console
   * **AntD Table Key warning in Domain Members ([#166](https://github.com/convergencelabs/convergence-project/issues/166))**: AntD was showing a console error when viewing domain members.

@@ -13,11 +13,11 @@ This page outlines the changes made with each Convergence Release.
 ### Enhancements
 #### General
   * **Upgrade to Scala 2.13 ([#130](https://github.com/convergencelabs/convergence-project/issues/130))**: Scala was upgraded from 2.12.x to 2.13.x.
-  * **Align Cluster Seed Version with the rest of Convergence ([#155](https://github.com/convergencelabs/convergence-project/issues/155))**: `(BREAKING)` The cluster seed was misaligned to the rest of Convergence.
-  * **Move the ConvergenceDevServer into the "dev" page ([#143](https://github.com/convergencelabs/convergence-project/issues/143))**: `(BREAKING)` Moving the ConvergenceDevServer package for clarity.
+  * **Align Cluster Seed Version with the rest of Convergence ([#155](https://github.com/convergencelabs/convergence-project/issues/155))**: **`(BREAKING)`** The cluster seed was misaligned to the rest of Convergence.
+  * **Move the ConvergenceDevServer into the "dev" page ([#143](https://github.com/convergencelabs/convergence-project/issues/143))**: **`(BREAKING)`** Moving the ConvergenceDevServer package for clarity.
 
 #### Server
-  * **Migrate to standard Akka Artery ports ([#142](https://github.com/convergencelabs/convergence-project/issues/142))**: `(BREAKING)` The default Akka ports were adjusted to match the standard remoting ports for Akka Artery.
+  * **Migrate to standard Akka Artery ports ([#142](https://github.com/convergencelabs/convergence-project/issues/142))**: **`(BREAKING)`** The default Akka ports were adjusted to match the standard remoting ports for Akka Artery.
   * **Silence nashorn warnings ([#133](https://github.com/convergencelabs/convergence-project/issues/133))**: The warnings from nashorn deprecation were silenced.
   * **Add comments to the reference.conf file ([#148](https://github.com/convergencelabs/convergence-project/issues/148))**: Comments to document the base configuration were added.
   * **Implement production cluster downing ([#78](https://github.com/convergencelabs/convergence-project/issues/78))**: The new Akka 2.6.6 Split Brain Resolved in now used for cluster downing.
@@ -26,8 +26,8 @@ This page outlines the changes made with each Convergence Release.
   * **Updated to Typed Actor ([#131](https://github.com/convergencelabs/convergence-project/issues/131))**: The actor system was refactored to use the new Typed Actors.
 
 #### Client
-  * **New offline model synchronization events ([#152](https://github.com/convergencelabs/convergence-project/issues/152))**: `(BREAKING)`` Several events we added to allow for better monitoring of offline model synchronization.
-  * **Remove ChatMessageEvent.sessionId ([#136](https://github.com/convergencelabs/convergence-project/issues/136))**: `(BREAKING)` The ChatMessageEvent.sessionId was removed since messages are scoped to users not sessions.
+  * **New offline model synchronization events ([#152](https://github.com/convergencelabs/convergence-project/issues/152))**: **`(BREAKING)`** Several events we added to allow for better monitoring of offline model synchronization.
+  * **Remove ChatMessageEvent.sessionId ([#136](https://github.com/convergencelabs/convergence-project/issues/136))**: **`(BREAKING)`** The ChatMessageEvent.sessionId was removed since messages are scoped to users not sessions.
   * **Emit offline model status on creation ([#158](https://github.com/convergencelabs/convergence-project/issues/158))**: A OfflineModelStatusChangedEvent is now emitted when a model is created.
   * **New offline model download status event ([#153](https://github.com/convergencelabs/convergence-project/issues/153))**: A OfflineModelsDownloadStatusChangedEvent is now emitted when models are downloading.
   * **New offline model sync progress event ([#151](https://github.com/convergencelabs/convergence-project/issues/151))**: A OfflineModelsSyncProgressEvent is now emitted when models are synchronizing.
@@ -70,14 +70,14 @@ This page outlines the changes made with each Convergence Release.
 
 #### Server
   * **Add HTTP health check endpoints ([#99](https://github.com/convergencelabs/convergence-project/issues/99))**: A `/health` endpoint was added to the REST and Realtime APIs to facilitate cloud health checks.
-  * **Move the /apiKey under the `/user/` path (`BREAKING`) ([#92](https://github.com/convergencelabs/convergence-project/issues/92))**: The 'apiKeys' rest endpoint was relocated under `/user/` for consistency.
+  * **Move the /apiKey under the `/user/` path ([#92](https://github.com/convergencelabs/convergence-project/issues/92))**: **`(BREAKING)`** The 'apiKeys' rest endpoint was relocated under `/user/` for consistency.
 
 #### Client
   * **Support getting multiple chats at once ([#112](https://github.com/convergencelabs/convergence-project/issues/112))**: The ChatService `get`, `exists`, and `direct` methods have ben enhanced to allow for multiple chats.
-  * **Rename `ReferenceChangedEvent` to `ReferenceSetEvent` (`BREAKING`) ([#120](https://github.com/convergencelabs/convergence-project/issues/120))**: The ModelReference `ReferenceChangedEvent` was renamed to `ReferenceSetEvent`.
+  * **Rename `ReferenceChangedEvent` to `ReferenceSetEvent` ([#120](https://github.com/convergencelabs/convergence-project/issues/120))**: **`(BREAKING)`** The ModelReference `ReferenceChangedEvent` was renamed to `ReferenceSetEvent`.
   * **`Chat.send()` should return meta data ([#110](https://github.com/convergencelabs/convergence-project/issues/110))**: The `Chat.send()` method now returns the event number and timestamp.
   * **Add joined to IChatInfo ([#107](https://github.com/convergencelabs/convergence-project/issues/107))**: A `joined` field was added to the IChatInfo interface.
-  * **Rename `ChannelCreatedHistoryEntry` to `CreatedChatHistoryEntry` (`BREAKING`) ([#108](https://github.com/convergencelabs/convergence-project/issues/108))**: The Chat `ChannelCreatedHistoryEntry` was renamed to `CreatedChatHistoryEntry`.
+  * **Rename `ChannelCreatedHistoryEntry` to `CreatedChatHistoryEntry` ([#108](https://github.com/convergencelabs/convergence-project/issues/108))**: **`(BREAKING)`** The Chat `ChannelCreatedHistoryEntry` was renamed to `CreatedChatHistoryEntry`.
 
 #### Admin Console
   * **Allow viewing chat info and events ([#85](https://github.com/convergencelabs/convergence-project/issues/85))**: A new screen was added to allow viewing of chat info and events from the Admin Console.

@@ -2,9 +2,62 @@
 This page outlines the changes made with each Convergence Release.
 
 # Releases
+* [1.0.0-rc.7 (Jul 07, 2020)](#100-rc7-jul-7-2020)
 * [1.0.0-rc.6 (May 16, 2020)](#100-rc6-may-16-2020)
 * [1.0.0-rc.5 (Jan 19, 2020)](#100-rc5-jan-19-2020)
-* [1.0.0-rc.4 (Jan 3, 2020)](#100-rc4-jan-3-2020)
+* [1.0.0-rc.4 (Jan 03, 2020)](#100-rc4-jan-3-2020)
+
+## 1.0.0-rc.7 (Jul 7, 2020)
+[1.0.0-rc.7 Release Milestone](https://github.com/convergencelabs/convergence-project/milestone/6?closed=1)
+
+### Enhancements
+#### General
+  * **Upgrade to Scala 2.13 ([#130](https://github.com/convergencelabs/convergence-project/issues/130))**: Scala was upgraded from 2.12.x to 2.13.x.
+  * **Align Cluster Seed Version with the rest of Convergence ([#155](https://github.com/convergencelabs/convergence-project/issues/155))**: `(BREAKING)` The cluster seed was misaligned to the rest of Convergence.
+  * **Move the ConvergenceDevServer into the "dev" page ([#143](https://github.com/convergencelabs/convergence-project/issues/143))**: `(BREAKING)` Moving the ConvergenceDevServer package for clarity.
+
+#### Server
+  * **Migrate to standard Akka Artery ports ([#142](https://github.com/convergencelabs/convergence-project/issues/142))**: `(BREAKING)` The default Akka ports were adjusted to match the standard remoting ports for Akka Artery.
+  * **Silence nashorn warnings ([#133](https://github.com/convergencelabs/convergence-project/issues/133))**: The warnings from nashorn deprecation were silenced.
+  * **Add comments to the reference.conf file ([#148](https://github.com/convergencelabs/convergence-project/issues/148))**: Comments to document the base configuration were added.
+  * **Implement production cluster downing ([#78](https://github.com/convergencelabs/convergence-project/issues/78))**: The new Akka 2.6.6 Split Brain Resolved in now used for cluster downing.
+  * **Make all timeouts configurable ([#141](https://github.com/convergencelabs/convergence-project/issues/141))**: Remove hard coded time outs.
+  * **Improve Akka Message Serialization ([#77](https://github.com/convergencelabs/convergence-project/issues/77))**: The server migrated from Java Serialization to Jackson CBOR.
+  * **Updated to Typed Actor ([#131](https://github.com/convergencelabs/convergence-project/issues/131))**: The actor system was refactored to use the new Typed Actors.
+  * **No permissions on /config REST endpoint ([#134](https://github.com/convergencelabs/convergence-project/issues/134))**: Any user could post to /config.
+
+#### Client
+  * **New offline model synchronization events ([#152](https://github.com/convergencelabs/convergence-project/issues/152))**: `(BREAKING)`` Several events we added to allow for better monitoring of offline model synchronization.
+  * **Remove ChatMessageEvent.sessionId ([#136](https://github.com/convergencelabs/convergence-project/issues/136))**: `(BREAKING)` The ChatMessageEvent.sessionId was removed since messages are scoped to users not sessions.
+  * **Emit offline model status on creation ([#158](https://github.com/convergencelabs/convergence-project/issues/158))**: A OfflineModelStatusChangedEvent is now emitted when a model is created.
+  * **New offline model download status event ([#153](https://github.com/convergencelabs/convergence-project/issues/153))**: A OfflineModelsDownloadStatusChangedEvent is now emitted when models are downloading.
+  * **New offline model sync progress event ([#151](https://github.com/convergencelabs/convergence-project/issues/151))**: A OfflineModelsSyncProgressEvent is now emitted when models are synchronizing.
+  * **IndexDB Maximum IPC exceeded ([#135](https://github.com/convergencelabs/convergence-project/issues/135))**: A IndexDB Maximum IPC message size exceeded error was coming form the model offline subsystem.
+
+### Bug Fixes
+#### General
+  * **Omnibus container sets Admin email as password ([#144](https://github.com/convergencelabs/convergence-project/issues/144))**: The Omnibus Container was incorrectly using the CONVERGENCE_ADMIN_EMAIL to set the admin password.
+
+#### Server
+  * **User roles not removed when deleting a user ([#167](https://github.com/convergencelabs/convergence-project/issues/167))**: User roles are now removed from Convergence users when the user is deleted.
+  * **Reference not set when shared ([#149](https://github.com/convergencelabs/convergence-project/issues/149))**: When a model reference was shared with an initial value, that value was not set.
+  * **REST calls return 404 ([#76](https://github.com/convergencelabs/convergence-project/issues/76))**: Some REST calls were returning 404 when the result set is empty.
+  * **HTTP 400 when creating a domain in an non-existent namespace ([#146](https://github.com/convergencelabs/convergence-project/issues/146))**: When creating a domain in a namespace that doesn't exist a 400 was returned.
+  * **Race condition creating resource ids ([#147](https://github.com/convergencelabs/convergence-project/issues/147))**: Conflicting model resource ids could be created due to a threading issue.
+  * **Opening model could mis-order messages ([#129](https://github.com/convergencelabs/convergence-project/issues/129))**: If a model was opened while it was being edited, operation messages could come before the open reply.
+  * **Can't change Convergence user's role ([#132](https://github.com/convergencelabs/convergence-project/issues/132))**: The server was effectively ignoring calls to change a users role.
+
+#### Admin Console
+  * **AntD Table Key warning in Domain Members ([#166](https://github.com/convergencelabs/convergence-project/issues/166))**: AntD was showing a console error when viewing domain members.
+  * **Incorrect toaster when saving JWT Auth Key ([#165](https://github.com/convergencelabs/convergence-project/issues/165))**: The toaster message was wrong when updating a JWT Auth Key.
+  * **Incorrect toaster when saving User Group ([#164](https://github.com/convergencelabs/convergence-project/issues/164))**: The toaster message was wrong when updating a User Group.
+  * **Model version off by one in editor ([#145](https://github.com/convergencelabs/convergence-project/issues/145))**: When editing a model, the version number was off by one.
+
+#### Client
+  * **Deleting model offline throws error ([#157](https://github.com/convergencelabs/convergence-project/issues/157))**: An error was being thrown when deleting a model offline.
+  * **Deleting model while synchronizing throws error ([#154](https://github.com/convergencelabs/convergence-project/issues/154))**: An error was being thrown when deleting a model that was actively synchronizing.
+  * **Uncommitted in OfflineModelStatusChangedEvent always false ([#150](https://github.com/convergencelabs/convergence-project/issues/150))**: The Uncommitted flag of the OfflineModelStatusChangedEvent was aways false.
+  * **Activity.leave() should return a promise ([#137](https://github.com/convergencelabs/convergence-project/issues/137))**: The Activity.leave() method was updated to return a promise.
 
 
 ## 1.0.0-rc.6 (May 16, 2020)

@@ -38,7 +38,7 @@ This page outlines the high level feature Road Map for the next several releases
   * **Passthrough Mode**: The ability to handle models that do not exist on the server.
   * **Non-In-Memory Mode**: Currently all open models are held in memory, we will implement that ability to operate on models that are not in memory.
   * **Model Schema**: The ability to define the structure of the models in a particular collection.
-  * **Model Permissions**: Granular definition of read / write access to data within a model. (#192)
+  * **Model Permissions**: Granular definition of read / write access to data within a model. (See [#192](https://github.com/convergencelabs/convergence-project/issues/192))
   * **Model Links**: The ability have a property in one model that points to another model.
   * **Model Triggers**: The ability define custom actions when certain data is modified.
   * **Workspaces**: Typed structures that define a set of well known models, activities, and chat rooms.

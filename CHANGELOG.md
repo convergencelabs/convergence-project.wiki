@@ -2,10 +2,48 @@
 This page outlines the changes made with each Convergence Release.
 
 # Releases
+* [1.0.0-rc.8 (May 31, 2021)](#100-rc8-may-31-2021)
 * [1.0.0-rc.7 (Jul 07, 2020)](#100-rc7-jul-7-2020)
 * [1.0.0-rc.6 (May 16, 2020)](#100-rc6-may-16-2020)
 * [1.0.0-rc.5 (Jan 19, 2020)](#100-rc5-jan-19-2020)
 * [1.0.0-rc.4 (Jan 03, 2020)](#100-rc4-jan-3-2020)
+
+## 1.0.0-rc.8 (May 31, 2021)
+[1.0.0-rc.8 Release Milestone](https://github.com/convergencelabs/convergence-project/milestone/7?closed=1)
+
+### Enhancements
+#### General
+  * **Initial Model Fingerprint ([#70](https://github.com/convergencelabs/convergence-project/issues/70))**: The protocol was updated to support model fingerprinting to allow better resumption of offline syncing.
+  * :
+
+#### Server
+  * 
+
+#### Client
+  * 
+
+### Bug Fixes
+#### General
+  * 
+
+#### Server
+  * **Properly clean up deleted users ([#194](https://github.com/convergencelabs/convergence-project/issues/194))**: When domain users are deleted, references to them in groups, permissions, chats, etc. are now removed.
+  * **Model Query Projection for models without field ([#196](https://github.com/convergencelabs/convergence-project/issues/196))**: When using a query projection, models that don't contain the field are now handled.
+  * **ConvergenceDevSever startup timeout ([#195](https://github.com/convergencelabs/convergence-project/issues/195))**: The startup timeout for the dev server now obeys the `convergence.server-startup-timeout` config.
+
+#### Admin Console
+  * **Handle invalid JSON when creating models ([#197](https://github.com/convergencelabs/convergence-project/issues/197))**: The admin console now properly handles invalid JSON in the model creation dialog.
+  * **Edit Collection title ([#202](https://github.com/convergencelabs/convergence-project/issues/202))**: The title of the edit collection dialog has been corrected.
+  * **Disallow empty model ids ([#198](https://github.com/convergencelabs/convergence-project/issues/198))**: Models can no longer be created with an undefined id.
+
+#### Client
+  * **Presence for non-existent user ([#204](https://github.com/convergencelabs/convergence-project/issues/204))**: Fixed subscribing for presence for a user that does exist.
+  * **LocalIndexReference not exported ([#203](https://github.com/convergencelabs/convergence-project/issues/203))**: The LocalIndexReference class has been exported in the typings.
+  * **Fix playback for no-op'ed operations ([#200](https://github.com/convergencelabs/convergence-project/issues/200))**:Playback for operations that were no-op'ed has been fixed.
+  * **Fix inconsistency in permissions API. ([#187](https://github.com/convergencelabs/convergence-project/issues/187)) **: **`(BREAKING)`** The API for the permissions map was updated.
+  * **Fixed model permissions lookup. ([#185](https://github.com/convergencelabs/convergence-project/issues/185)) **: **`(BREAKING)`** The client was updated to properly return a permissions object in all cases.
+  * **Model worldPermissions API fixed. ([#183](https://github.com/convergencelabs/convergence-project/issues/183)) **: The API for the ModelPermissions was updated to allow more natural parameter passing.
+  * **Historical model operation error message correction. ([#186](https://github.com/convergencelabs/convergence-project/issues/186)) **: An error message was misspelled when getting the history from models.
 
 ## 1.0.0-rc.7 (Jul 7, 2020)
 [1.0.0-rc.7 Release Milestone](https://github.com/convergencelabs/convergence-project/milestone/6?closed=1)

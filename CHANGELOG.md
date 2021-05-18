@@ -28,8 +28,6 @@ This page outlines the changes made with each Convergence Release.
   * **Remove distribution designation ([#173](https://github.com/convergencelabs/convergence-project/issues/173))**: Remove the deprecated distribution label in the homepage.
 
 ### Bug Fixes
-#### General
-  * 
 
 #### Server
   * **Properly clean up deleted users ([#194](https://github.com/convergencelabs/convergence-project/issues/194))**: When domain users are deleted, references to them in groups, permissions, chats, etc. are now removed.

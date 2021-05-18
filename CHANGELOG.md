@@ -14,13 +14,18 @@ This page outlines the changes made with each Convergence Release.
 ### Enhancements
 #### General
   * **Initial Model Fingerprint ([#70](https://github.com/convergencelabs/convergence-project/issues/70))**: The protocol was updated to support model fingerprinting to allow better resumption of offline syncing.
-  * :
 
 #### Server
-  * 
+  * **Auto upgrade convergence schema ([#170](https://github.com/convergencelabs/convergence-project/issues/170))**: The convergence schema will be automatically updated when the server starts.
+  * **Semantic version schema manager ([#58](https://github.com/convergencelabs/convergence-project/issues/58))**: The schema management and migration module has been upgraded to work with a semantic versioning strategy.
 
 #### Client
-  * 
+  * **Updated rollup version ([#156](https://github.com/convergencelabs/convergence-project/issues/156))**: Upgraded rollup to remove deprecation warnings.
+
+#### Admin Console
+  * **Display convergence schema version ([#168](https://github.com/convergencelabs/convergence-project/issues/168))**: The admin console now shows the convergence database schema version.
+  * **Display domain schema version ([#169](https://github.com/convergencelabs/convergence-project/issues/169))**: The admin console now shows the domain database schema versions.
+  * **Remove distribution designation ([#173](https://github.com/convergencelabs/convergence-project/issues/173))**: Remove the deprecated distribution label in the homepage.
 
 ### Bug Fixes
 #### General
@@ -30,20 +35,23 @@ This page outlines the changes made with each Convergence Release.
   * **Properly clean up deleted users ([#194](https://github.com/convergencelabs/convergence-project/issues/194))**: When domain users are deleted, references to them in groups, permissions, chats, etc. are now removed.
   * **Model Query Projection for models without field ([#196](https://github.com/convergencelabs/convergence-project/issues/196))**: When using a query projection, models that don't contain the field are now handled.
   * **ConvergenceDevSever startup timeout ([#195](https://github.com/convergencelabs/convergence-project/issues/195))**: The startup timeout for the dev server now obeys the `convergence.server-startup-timeout` config.
+  * **Fix model error code on force close. ([#180](https://github.com/convergencelabs/convergence-project/issues/180))**: The error code when a model closes after an error now is model_closing_after_error
 
 #### Admin Console
   * **Handle invalid JSON when creating models ([#197](https://github.com/convergencelabs/convergence-project/issues/197))**: The admin console now properly handles invalid JSON in the model creation dialog.
   * **Edit Collection title ([#202](https://github.com/convergencelabs/convergence-project/issues/202))**: The title of the edit collection dialog has been corrected.
   * **Disallow empty model ids ([#198](https://github.com/convergencelabs/convergence-project/issues/198))**: Models can no longer be created with an undefined id.
+  * **Properly color domain status icon ([#160](https://github.com/convergencelabs/convergence-project/issues/160))**: The domain status icon is now properly colored on the domains page.
 
 #### Client
   * **Presence for non-existent user ([#204](https://github.com/convergencelabs/convergence-project/issues/204))**: Fixed subscribing for presence for a user that does exist.
   * **LocalIndexReference not exported ([#203](https://github.com/convergencelabs/convergence-project/issues/203))**: The LocalIndexReference class has been exported in the typings.
   * **Fix playback for no-op'ed operations ([#200](https://github.com/convergencelabs/convergence-project/issues/200))**:Playback for operations that were no-op'ed has been fixed.
-  * **Fix inconsistency in permissions API. ([#187](https://github.com/convergencelabs/convergence-project/issues/187)) **: **`(BREAKING)`** The API for the permissions map was updated.
-  * **Fixed model permissions lookup. ([#185](https://github.com/convergencelabs/convergence-project/issues/185)) **: **`(BREAKING)`** The client was updated to properly return a permissions object in all cases.
-  * **Model worldPermissions API fixed. ([#183](https://github.com/convergencelabs/convergence-project/issues/183)) **: The API for the ModelPermissions was updated to allow more natural parameter passing.
-  * **Historical model operation error message correction. ([#186](https://github.com/convergencelabs/convergence-project/issues/186)) **: An error message was misspelled when getting the history from models.
+  * **Fix inconsistency in permissions API. ([#187](https://github.com/convergencelabs/convergence-project/issues/187))**: **`(BREAKING)`** The API for the permissions map was updated.
+  * **Fixed model permissions lookup. ([#185](https://github.com/convergencelabs/convergence-project/issues/185))**: **`(BREAKING)`** The client was updated to properly return a permissions object in all cases.
+  * **Model worldPermissions API fixed. ([#183](https://github.com/convergencelabs/convergence-project/issues/183))**: The API for the ModelPermissions was updated to allow more natural parameter passing.
+  * **Historical model operation error message correction. ([#186](https://github.com/convergencelabs/convergence-project/issues/186))**: An error message was misspelled when getting the history from models.
+
 
 ## 1.0.0-rc.7 (Jul 7, 2020)
 [1.0.0-rc.7 Release Milestone](https://github.com/convergencelabs/convergence-project/milestone/6?closed=1)

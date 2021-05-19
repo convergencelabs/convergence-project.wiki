@@ -14,6 +14,7 @@ This page outlines the changes made with each Convergence Release.
 ### Enhancements
 #### General
   * **Initial Model Fingerprint ([#70](https://github.com/convergencelabs/convergence-project/issues/70))**: The protocol was updated to support model fingerprinting to allow better resumption of offline syncing.
+  * **Indicate anonymous auth is disabled ([#177](https://github.com/convergencelabs/convergence-project/issues/177))**: The server and client will now indicate that anonymous authentication has failed because it is disabled.
 
 #### Server
   * **Auto upgrade convergence schema ([#170](https://github.com/convergencelabs/convergence-project/issues/170))**: The convergence schema will be automatically updated when the server starts.

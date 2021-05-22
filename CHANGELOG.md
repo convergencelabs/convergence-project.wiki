@@ -41,7 +41,9 @@ This page outlines the changes made with each Convergence Release.
   * **Edit Collection title ([#202](https://github.com/convergencelabs/convergence-project/issues/202))**: The title of the edit collection dialog has been corrected.
   * **Disallow empty model ids ([#198](https://github.com/convergencelabs/convergence-project/issues/198))**: Models can no longer be created with an undefined id.
   * **Properly color domain status icon ([#160](https://github.com/convergencelabs/convergence-project/issues/160))**: The domain status icon is now properly colored on the domains page.
-  * **Domain User Auto Select allows invalid users ([#207](https://github.com/convergencelabs/convergence-project/issues/207))**: The control used to select domain users no longer allows the entry of an invalid username.
+  * **Domain User auto select disallows invalid users ([#207](https://github.com/convergencelabs/convergence-project/issues/207))**: The control used to select domain users no longer allows the entry of an invalid username.
+  * **Namespace auto select disallows invalid namespace ([#208](https://github.com/convergencelabs/convergence-project/issues/208))**: The control used to select namespaces no longer allows the entry of an invalid namespaces.
+  * **Convergence user auto select disallows invalid user ([#209](https://github.com/convergencelabs/convergence-project/issues/209))**: The control used to select convergence users no longer allows the entry of an invalid users.
 
 #### Client
   * **Presence for non-existent user ([#204](https://github.com/convergencelabs/convergence-project/issues/204))**: Fixed subscribing for presence for a user that does exist.

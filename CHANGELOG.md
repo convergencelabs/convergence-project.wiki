@@ -2,13 +2,13 @@
 This page outlines the changes made with each Convergence Release.
 
 # Releases
-* [1.0.0-rc.8 (May 31, 2021)](#100-rc8-may-31-2021)
+* [1.0.0-rc.8 (May 31, 2021)](#100-rc8-may-23-2021)
 * [1.0.0-rc.7 (Jul 07, 2020)](#100-rc7-jul-7-2020)
 * [1.0.0-rc.6 (May 16, 2020)](#100-rc6-may-16-2020)
 * [1.0.0-rc.5 (Jan 19, 2020)](#100-rc5-jan-19-2020)
 * [1.0.0-rc.4 (Jan 03, 2020)](#100-rc4-jan-3-2020)
 
-## 1.0.0-rc.8 (May 31, 2021)
+## 1.0.0-rc.8 (May 23, 2021)
 [1.0.0-rc.8 Release Milestone](https://github.com/convergencelabs/convergence-project/milestone/7?closed=1)
 
 ### Enhancements

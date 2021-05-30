@@ -5,18 +5,16 @@ This page outlines the high level feature Road Map for the next several releases
 
 [See here](https://github.com/convergencelabs/convergence-project/milestones) for the most up-to-date information on where issues are bucketed and when they are slated for release.
 
-## Next Release
+## 1.0.0-rc.9
   * **Bug Fixes**: Bug fixes and feedback from the community.
-  * **Offline Improvements**: Adding more events to the offline system for better monitoring of progress.
-  * **Akka Stability and Efficiency**:
-    * Replacing java serialization with CBOR in Akka
-    * Migrating to Akka Typed for better type safety
-    * Using the new split brain resolver rather than auto-downing which should not be used in production. 
- 
+  * **Performance** We are optimizing queries and database structure to improve performance.
+  * **Domain Schema Upgrades**: We are introducing a system to upgrade the domain schema when version upgrades occur.
+  * **Activity Permissions**: We hope to add permissions to
 
-## Next Few Releases
+## 1.0.0-rc.10
   * **Experimental Rich Text Support**: Basic rich text support for editors like Quill, Draft, etc.
-  * **Database Upgrade Support**: Automated upgrade of the backing database when Convergence is upgraded.
+  
+## 1.0.0-rc.11
   * **API Clean Up**: The API will be thoroughly scrubbed for consistency. This may involve minor breaking changes, prior to 1.0.0.
   * **Model Web Hooks**: The ability for the server to initialize and save a model by making a REST call to an external system.
   * **Presence System Scalability**: Refactoring of the server side Presence subsystem to make it more scalable.
@@ -37,6 +35,7 @@ This page outlines the high level feature Road Map for the next several releases
   * **Database Abstraction Layer**: the ability to use other databases to back Convergence. Current thoughts include dgraph, PostgreSQL and MongoDB.
   * **Passthrough Mode**: The ability to handle models that do not exist on the server.
   * **Non-In-Memory Mode**: Currently all open models are held in memory, we will implement that ability to operate on models that are not in memory.
+  * **Model and Concurrency**: We have learned a lot in the last few years and think there are some changes to the models and the OT subsystem that would greatly improve performance.
   * **Model Schema**: The ability to define the structure of the models in a particular collection.
   * **Model Permissions**: Granular definition of read / write access to data within a model. (See [#192](https://github.com/convergencelabs/convergence-project/issues/192))
   * **Model Links**: The ability have a property in one model that points to another model.

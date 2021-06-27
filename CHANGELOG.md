@@ -2,11 +2,54 @@
 This page outlines the changes made with each Convergence Release.
 
 # Releases
+* [1.0.0-rc.9 (Jun 30, 2021)](#100-rc9-jun-30-2021)
 * [1.0.0-rc.8 (May 23, 2021)](#100-rc8-may-23-2021)
 * [1.0.0-rc.7 (Jul 07, 2020)](#100-rc7-jul-7-2020)
 * [1.0.0-rc.6 (May 16, 2020)](#100-rc6-may-16-2020)
 * [1.0.0-rc.5 (Jan 19, 2020)](#100-rc5-jan-19-2020)
 * [1.0.0-rc.4 (Jan 03, 2020)](#100-rc4-jan-3-2020)
+
+## 1.0.0-rc.9 (Jun 30, 2021)
+[1.0.0-rc.9 Release Milestone](https://github.com/convergencelabs/convergence-project/milestone/8?closed=1)
+
+### Enhancements
+#### General
+  * **Server configuration documentation ([#162](https://github.com/convergencelabs/convergence-project/issues/162))**: The server's configuration was documented and added to the Dev Guide.
+  * **Activity types ([#228](https://github.com/convergencelabs/convergence-project/issues/228))**: Activities now have a user defined type that can be used to categorize them.
+  * **Activity lurking ([#229](https://github.com/convergencelabs/convergence-project/issues/229))**: Users can now join activities without showing up as a participant.
+  * **Simplify connection protocol ([#219](https://github.com/convergencelabs/convergence-project/issues/219))**: The handshake and authentication messages were consolidated to make connecting more efficient and less complex.
+  * **Make collection auto creation configurable ([#139](https://github.com/convergencelabs/convergence-project/issues/139))**: The auto creation of collections when creating models can now be enabled/disabled.
+  * **Make reconnect token valid time configurable ([#138](https://github.com/convergencelabs/convergence-project/issues/138))**: The time a session token for the REST API remains valid is now configurable.
+
+#### Server
+  * 
+
+#### Client
+  * **Call credential callbacks on demand ([#222](https://github.com/convergencelabs/convergence-project/issues/222))**: The callbacks in the connect methods that get credentials are now called as needed instead of only once.
+  * **Better ConnectionFailed info ([#221](https://github.com/convergencelabs/convergence-project/issues/221))**: The ConnectionFailed event was enhanced with an error message describing why the connection failed.
+
+
+#### Admin Console
+  * **Auto focus login screen ([#231](https://github.com/convergencelabs/convergence-project/issues/231))**: The username field in the Admin Console's login form is now auto focused.
+  * **Add Activities to Console ([#227](https://github.com/convergencelabs/convergence-project/issues/227))**: Activities are now a first class citizen in the Admin Console along side the other features.
+  * **Offline indication ([#223](https://github.com/convergencelabs/convergence-project/issues/223))**: The admin console now lets the user know when the server is offline.
+
+### Bug Fixes
+
+#### Server
+  * **Properly close WebSocket ([#218](https://github.com/convergencelabs/convergence-project/issues/218))**: The Convergence Server now properly closes the WebSocket when the client disconnects.
+  * **Clean up orphan sessions([#213](https://github.com/convergencelabs/convergence-project/issues/213))**: The server now cleans up the sessions of orphan clients.
+  * **Missing DataValue index([#199](https://github.com/convergencelabs/convergence-project/issues/199))**: A missing index (by model) for the DataValue class was added to increase model deletion speed.
+  * **Namespace REST API ignores filter([#211](https://github.com/convergencelabs/convergence-project/issues/211))**: The `/namespace` API now properly obeys the filter query parameter.
+  * **User namespace not deleted([#212](https://github.com/convergencelabs/convergence-project/issues/212))**: The users private namespace is now properly deleted when the user is removed.
+
+#### Admin Console
+  * 
+
+#### Client
+  * **Activity.Events.STATE_DELTA fixed ([#230](https://github.com/convergencelabs/convergence-project/issues/230))**: The constant value of Activity.Events.STATE_DELTA was corrected.
+  * **Historical model playback timestamp fixed ([#220](https://github.com/convergencelabs/convergence-project/issues/220))**: When playing a historical model backwards, the timestamp is now correct.
+
 
 ## 1.0.0-rc.8 (May 23, 2021)
 [1.0.0-rc.8 Release Milestone](https://github.com/convergencelabs/convergence-project/milestone/7?closed=1)

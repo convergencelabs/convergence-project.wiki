@@ -14,25 +14,33 @@ This page outlines the changes made with each Convergence Release.
 
 ### Enhancements
 #### General
+  * **Open Source the Dev Guide ([#68](https://github.com/convergencelabs/convergence-project/issues/68))**: The Convergence Developer Guide has been open sourced.
+  * **Migrate Dev Guide to MkDocs ([#45](https://github.com/convergencelabs/convergence-project/issues/45))**: The Convergence Developer Guide was ported from GitBook to MkDocs.
+  * **Migrate Dev Guide to MkDocs ([#163](https://github.com/convergencelabs/convergence-project/issues/163))**: A section on Docker was added to the Developer Guide.
   * **Server configuration documentation ([#162](https://github.com/convergencelabs/convergence-project/issues/162))**: The server's configuration was documented and added to the Dev Guide.
   * **Activity types ([#228](https://github.com/convergencelabs/convergence-project/issues/228))**: Activities now have a user defined type that can be used to categorize them.
   * **Activity lurking ([#229](https://github.com/convergencelabs/convergence-project/issues/229))**: Users can now join activities without showing up as a participant.
   * **Simplify connection protocol ([#219](https://github.com/convergencelabs/convergence-project/issues/219))**: The handshake and authentication messages were consolidated to make connecting more efficient and less complex.
   * **Make collection auto creation configurable ([#139](https://github.com/convergencelabs/convergence-project/issues/139))**: The auto creation of collections when creating models can now be enabled/disabled.
   * **Make reconnect token valid time configurable ([#138](https://github.com/convergencelabs/convergence-project/issues/138))**: The time a session token for the REST API remains valid is now configurable.
-
-#### Server
-  * 
+  * **Offline and Maintenance modes ([#205](https://github.com/convergencelabs/convergence-project/issues/205))**: Domains can now be put in maintenance mode or offline such that users can not connect.
+  * **Domain id is now editable ([#214](https://github.com/convergencelabs/convergence-project/issues/214))**: A domain's id can now be changed when it is in offline mode.
+  * **Model resource id is now an integer ([#64](https://github.com/convergencelabs/convergence-project/issues/64))**: The protocol was updated to use an integer instead of a string for efficiency.
+  * **Resource id approach for Activities  ([#65](https://github.com/convergencelabs/convergence-project/issues/65))**: Activities now use a resource id concept similar to models to make the protocol more efficient.
 
 #### Client
   * **Call credential callbacks on demand ([#222](https://github.com/convergencelabs/convergence-project/issues/222))**: The callbacks in the connect methods that get credentials are now called as needed instead of only once.
   * **Better ConnectionFailed info ([#221](https://github.com/convergencelabs/convergence-project/issues/221))**: The ConnectionFailed event was enhanced with an error message describing why the connection failed.
-
+  * **Ability to not reconnect on first connection ([#178](https://github.com/convergencelabs/convergence-project/issues/178))**: The client can be configured to not reconnect if the very first connection fails.
+  * **Handle undefined values in model API ([#179](https://github.com/convergencelabs/convergence-project/issues/179))**: The Realtime Model API now has several options for dealing with undefined values.
 
 #### Admin Console
   * **Auto focus login screen ([#231](https://github.com/convergencelabs/convergence-project/issues/231))**: The username field in the Admin Console's login form is now auto focused.
   * **Add Activities to Console ([#227](https://github.com/convergencelabs/convergence-project/issues/227))**: Activities are now a first class citizen in the Admin Console along side the other features.
   * **Offline indication ([#223](https://github.com/convergencelabs/convergence-project/issues/223))**: The admin console now lets the user know when the server is offline.
+  * **AntD 4.x ([#206](https://github.com/convergencelabs/convergence-project/issues/206))**: The admin console was upgraded to AntD 4.x.
+  * **Domain Database Upgrade initiation ([#171](https://github.com/convergencelabs/convergence-project/issues/171))**: Domain databases can now be upgraded from within the Admin Console.
+
 
 ### Bug Fixes
 
@@ -41,10 +49,13 @@ This page outlines the changes made with each Convergence Release.
   * **Clean up orphan sessions([#213](https://github.com/convergencelabs/convergence-project/issues/213))**: The server now cleans up the sessions of orphan clients.
   * **Missing DataValue index([#199](https://github.com/convergencelabs/convergence-project/issues/199))**: A missing index (by model) for the DataValue class was added to increase model deletion speed.
   * **Namespace REST API ignores filter([#211](https://github.com/convergencelabs/convergence-project/issues/211))**: The `/namespace` API now properly obeys the filter query parameter.
-  * **User namespace not deleted([#212](https://github.com/convergencelabs/convergence-project/issues/212))**: The users private namespace is now properly deleted when the user is removed.
+  * **User namespace not deleted ([#212](https://github.com/convergencelabs/convergence-project/issues/212))**: The users private namespace is now properly deleted when the user is removed.
+  * **Disconnect clients on auth failure ([#140](https://github.com/convergencelabs/convergence-project/issues/140))**: The server now aggressively disconnects a client whose authentication failed to release resources.
+  * **Handle client not responding with model auto create data ([#181](https://github.com/convergencelabs/convergence-project/issues/181))**: The server now properly handles a client that doesn't respond with auto create data when opening a model.
+
 
 #### Admin Console
-  * 
+  * **Invalid setTimeout for session check ([#216](https://github.com/convergencelabs/convergence-project/issues/216))**: The console now obeys the maximum value for setTimeout when checking session validity.
 
 #### Client
   * **Activity.Events.STATE_DELTA fixed ([#230](https://github.com/convergencelabs/convergence-project/issues/230))**: The constant value of Activity.Events.STATE_DELTA was corrected.

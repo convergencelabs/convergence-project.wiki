@@ -5,16 +5,11 @@ This page outlines the high level feature Road Map for the next several releases
 
 [See here](https://github.com/convergencelabs/convergence-project/milestones) for the most up-to-date information on where issues are bucketed and when they are slated for release.
 
-## 1.0.0-rc.9
-  * **Bug Fixes**: Bug fixes and feedback from the community.
-  * **Performance** We are optimizing queries and database structure to improve performance.
-  * **Domain Schema Upgrades**: We are introducing a system to upgrade the domain schema when version upgrades occur.
-  * **Activity Permissions**: We hope to add permissions to
-
 ## 1.0.0-rc.10
-  * **Experimental Rich Text Support**: Basic rich text support for editors like Quill, Draft, etc.
+  * **Experimental Rich Text Support**: Basic rich text support for editors like Quill, Draft, CK Editor, etc.
   
 ## 1.0.0-rc.11
+  * **Model / Collection Permissions Refactor**: Model and collection permissions do not use the standard permissions system, this will be migrated.
   * **API Clean Up**: The API will be thoroughly scrubbed for consistency. This may involve minor breaking changes, prior to 1.0.0.
   * **Model Web Hooks**: The ability for the server to initialize and save a model by making a REST call to an external system.
   * **Presence System Scalability**: Refactoring of the server side Presence subsystem to make it more scalable.
@@ -26,8 +21,10 @@ This page outlines the high level feature Road Map for the next several releases
   * **Helm Chart**: An official Helm Chart for Convergence
   
 ## Primary Focus Immediately After 1.0.0
-  * **Stable Rich Text Support**: Complex rich text support for editors like CKEditor 5.
+  * **Model and Concurrency Enhancements**: Significant changes will be made to the model data structure and operation set to incorprate several years of learning in this area.
   * **Local Undo Support**: The ability to undo local actions, in the face of remote changes.
+  * **JSON Move Operation**: A non-destructive move operation.
+  * **Stable Rich Text Support**: Improvements to the Rich Text Subsystem based on feedback.
   * **Stable Offline Support**: (bug fixes, multi-tab support, ect.).
   * **Performance and Scalability**: Making Convergence more efficient and ensuring predictably horizontal scalability.
 
@@ -37,7 +34,7 @@ This page outlines the high level feature Road Map for the next several releases
   * **Non-In-Memory Mode**: Currently all open models are held in memory, we will implement that ability to operate on models that are not in memory.
   * **Model and Concurrency**: We have learned a lot in the last few years and think there are some changes to the models and the OT subsystem that would greatly improve performance.
   * **Model Schema**: The ability to define the structure of the models in a particular collection.
-  * **Model Permissions**: Granular definition of read / write access to data within a model. (See [#192](https://github.com/convergencelabs/convergence-project/issues/192))
+  * **Granular Model Permissions**: Granular definition of read / write access to data within a model. (See [#192](https://github.com/convergencelabs/convergence-project/issues/192))
   * **Model Links**: The ability have a property in one model that points to another model.
   * **Model Triggers**: The ability define custom actions when certain data is modified.
   * **Workspaces**: Typed structures that define a set of well known models, activities, and chat rooms.

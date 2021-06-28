@@ -18,7 +18,8 @@ This page outlines the changes made with each Convergence Release.
   * **Migrate Dev Guide to MkDocs ([#45](https://github.com/convergencelabs/convergence-project/issues/45))**: The Convergence Developer Guide was ported from GitBook to MkDocs.
   * **Migrate Dev Guide to MkDocs ([#163](https://github.com/convergencelabs/convergence-project/issues/163))**: A section on Docker was added to the Developer Guide.
   * **Server configuration documentation ([#162](https://github.com/convergencelabs/convergence-project/issues/162))**: The server's configuration was documented and added to the Dev Guide.
-  * **Activity types ([#228](https://github.com/convergencelabs/convergence-project/issues/228))**: Activities now have a user defined type that can be used to categorize them.
+  * **Activity types ([#228](https://github.com/convergencelabs/convergence-project/issues/228))** **`(BREAKING)`**: Activities now have a user defined type that can be used to categorize them.
+  * **Activity Permissions ([#161](https://github.com/convergencelabs/convergence-project/issues/161))** **`(BREAKING)`**: Activities now have permissions to control who can join them, remove them, etc.
   * **Activity lurking ([#229](https://github.com/convergencelabs/convergence-project/issues/229))**: Users can now join activities without showing up as a participant.
   * **Simplify connection protocol ([#219](https://github.com/convergencelabs/convergence-project/issues/219))**: The handshake and authentication messages were consolidated to make connecting more efficient and less complex.
   * **Make collection auto creation configurable ([#139](https://github.com/convergencelabs/convergence-project/issues/139))**: The auto creation of collections when creating models can now be enabled/disabled.

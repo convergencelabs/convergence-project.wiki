@@ -22,7 +22,7 @@ This page outlines the changes made with each Convergence Release.
   * **Activity Permissions ([#161](https://github.com/convergencelabs/convergence-project/issues/161))** **`(BREAKING)`**: Activities now have permissions to control who can join them, remove them, etc.
   * **Activity lurking ([#229](https://github.com/convergencelabs/convergence-project/issues/229))**: Users can now join activities without showing up as a participant.
   * **Simplify connection protocol ([#219](https://github.com/convergencelabs/convergence-project/issues/219))**: The handshake and authentication messages were consolidated to make connecting more efficient and less complex.
-  * **Make collection auto creation configurable ([#139](https://github.com/convergencelabs/convergence-project/issues/139))**: The auto creation of collections when creating models can now be enabled/disabled.
+  * **Make collection auto creation configurable ([#139](https://github.com/convergencelabs/convergence-project/issues/139))** **`(BREAKING)`**: The auto creation of collections when creating models can now be enabled/disabled.
   * **Make reconnect token valid time configurable ([#138](https://github.com/convergencelabs/convergence-project/issues/138))**: The time a session token for the REST API remains valid is now configurable.
   * **Offline and Maintenance modes ([#205](https://github.com/convergencelabs/convergence-project/issues/205))**: Domains can now be put in maintenance mode or offline such that users can not connect.
   * **Domain id is now editable ([#214](https://github.com/convergencelabs/convergence-project/issues/214))**: A domain's id can now be changed when it is in offline mode.

@@ -17,26 +17,30 @@ This page outlines the changes made with each Convergence Release.
 ### Enhancements
 #### General
   * **RealTimeString.splice() ([#237](https://github.com/convergencelabs/convergence-project/issues/237))**: A splice method was added to RealTimeString to allow atomic replacement of characters.
-  
-
-#### Client
-  * 
+  * **HistoricalModel.playToTime() ([#240](https://github.com/convergencelabs/convergence-project/issues/240))**: Developers can not play to a time, in addition to a version, in the historical model.
+  * **ConvergenceDomain.serverTime() ([#241](https://github.com/convergencelabs/convergence-project/issues/241))**: A method was added to the ConvergenceDomain class to get the servers current time.
+  * **Collection Rest API User Encoding ([#235](https://github.com/convergencelabs/convergence-project/issues/235))**: The Collection REST API was updated to use the new DomainUserId encoding.
+  * **IConvergenceOptions.handshakeTimeout renamed ([#239](https://github.com/convergencelabs/convergence-project/issues/239))** **`(BREAKING)`**: IConvergenceOptions.handshakeTimeout was renamed to `connectionRequestTimeout`.
 
 #### Admin Console
-  * 
+  * **Render user type for model / collection permissions ([#236](https://github.com/convergencelabs/convergence-project/issues/236))**: The admin console now indicates if users are anonymous or admin users in collection and model permissions.
+
+#### Server
+  * **Domains now in maintenance mode after upgrade ([#242](https://github.com/convergencelabs/convergence-project/issues/242))**: Online domains are not put in maintenance mode after a schema upgrade.
 
 
 ### Bug Fixes
 
 #### Server
-  * 
-
+  * **Incorrect reference transformation ([#244](https://github.com/convergencelabs/convergence-project/issues/244))**: The server was improperly transforming reference values against unnecessary operations.
+  * **AlterProperty Schema Delta fails ([#232](https://github.com/convergencelabs/convergence-project/issues/232))**: Schema deltas altering a  database property with a linked class now work correctly.
+  * **Domain not ready after upgrade ([#243](https://github.com/convergencelabs/convergence-project/issues/243))**: If clients were continually connecting to the server during an upgrade, the server would not come back online.
 
 #### Admin Console
-  * 
+  * **Admin console does not properly decode model permissions ([#234](https://github.com/convergencelabs/convergence-project/issues/234))**: The admin console now properly decodes and renders model permissions.
 
 #### Client
-  * 
+  * **ModelPermissionManager.setAllUserPermissions doesn't set permissions ([#238](https://github.com/convergencelabs/convergence-project/issues/238))**: The setAllUserPermissions method once again properly sets permissions.
 
 
 ## 1.0.0-rc.9 (Jun 30, 2021)

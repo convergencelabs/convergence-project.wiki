@@ -2,7 +2,7 @@
 This page outlines the changes made with each Convergence Release.
 
 # Releases
-* [1.0.0-rc.10 (Jul 13, 2021)](#100-rc9-jul-13-2021)
+* [1.0.0-rc.10 (Jul 13, 2021)](#100-rc10-jul-13-2021)
 * [1.0.0-rc.9 (Jun 30, 2021)](#100-rc9-jun-30-2021)
 * [1.0.0-rc.8 (May 23, 2021)](#100-rc8-may-23-2021)
 * [1.0.0-rc.7 (Jul 07, 2020)](#100-rc7-jul-7-2020)

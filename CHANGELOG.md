@@ -2,7 +2,8 @@
 This page outlines the changes made with each Convergence Release.
 
 # Releases
-* [1.0.0-rc.10 (Jul 13, 2021)](#100-rc10-jul-13-2021)
+* [1.0.0-rc.11 (Jul 13, 2021)](#100-rc10-jul-13-2021)
+* [1.0.0-rc.10 (Jul 12, 2021)](#100-rc10-jul-12-2021)
 * [1.0.0-rc.9 (Jun 30, 2021)](#100-rc9-jun-30-2021)
 * [1.0.0-rc.8 (May 23, 2021)](#100-rc8-may-23-2021)
 * [1.0.0-rc.7 (Jul 07, 2020)](#100-rc7-jul-7-2020)
@@ -10,8 +11,19 @@ This page outlines the changes made with each Convergence Release.
 * [1.0.0-rc.5 (Jan 19, 2020)](#100-rc5-jan-19-2020)
 * [1.0.0-rc.4 (Jan 03, 2020)](#100-rc4-jan-3-2020)
 
+## 1.0.0-rc.11 (Jul 13, 2021)
+[1.0.0-rc.11 Release Milestone](https://github.com/convergencelabs/convergence-project/milestone/12?closed=1)
 
-## 1.0.0-rc.10 (Jul 13, 2021)
+### Bug Fixes
+
+#### Server
+  * **Model playback of noOped string splice fails ([#248](https://github.com/convergencelabs/convergence-project/issues/248))**: Playback of noOp'ed String Splice operations will null deletedVal's no longer causes an exception.
+
+#### Admin Console
+  * **Model data fields not shown in query screen ([#246](https://github.com/convergencelabs/convergence-project/issues/246))**: The admin console now properly render data columns in the Model screen.
+  * **Domain Database Upgrade Links fixed ([#247](https://github.com/convergencelabs/convergence-project/issues/247))**: The links for upgrading and completing domain database upgrades now take the context root into account.
+
+## 1.0.0-rc.10 (Jul 12, 2021)
 [1.0.0-rc.10 Release Milestone](https://github.com/convergencelabs/convergence-project/milestone/11?closed=1)
 
 ### Enhancements

@@ -2,6 +2,7 @@
 This page outlines the changes made with each Convergence Release.
 
 # Releases
+* [1.0.0-rc.12 (Jul 23, 2021)](#100-rc12-jul-23-2021)
 * [1.0.0-rc.11 (Jul 13, 2021)](#100-rc11-jul-13-2021)
 * [1.0.0-rc.10 (Jul 12, 2021)](#100-rc10-jul-12-2021)
 * [1.0.0-rc.9 (Jun 30, 2021)](#100-rc9-jun-30-2021)
@@ -10,6 +11,32 @@ This page outlines the changes made with each Convergence Release.
 * [1.0.0-rc.6 (May 16, 2020)](#100-rc6-may-16-2020)
 * [1.0.0-rc.5 (Jan 19, 2020)](#100-rc5-jan-19-2020)
 * [1.0.0-rc.4 (Jan 03, 2020)](#100-rc4-jan-3-2020)
+
+## 1.0.0-rc.12 (Jul 23, 2021)
+[1.0.0-rc.12 Release Milestone](https://github.com/convergencelabs/convergence-project/milestone/9?closed=1)
+
+### Enhancements
+#### General
+  * **Logging documentation ([#233](https://github.com/convergencelabs/convergence-project/issues/233))**: A section for client and server logging was added to the Developer Guide.
+  * **Run containers as non root ([#252](https://github.com/convergencelabs/convergence-project/issues/252))**: The Convergence containers have been updated to run as non-root users to support docker container platforms that don't run as root.
+
+#### Admin Console
+  * **Settings link for offline / maintenance mode ([#250](https://github.com/convergencelabs/convergence-project/issues/250))**: The banner indicating a domain is offline or in maintenance mode has been enhanced with a link to the settings where the domain can be put back on line.
+
+
+### Bug Fixes
+
+#### Client
+  * **Unable to play back StringSpliceOperations ([#253](https://github.com/convergencelabs/convergence-project/issues/253))**: A string constant in the StringSpliceOperation was fixed allowing playback to function.
+
+#### Server
+  * **HistoricalModel.playToTime doesn't work for first version ([#249](https://github.com/convergencelabs/convergence-project/issues/249))**: Playback to the time a model was created (before the first operation) is now possible.
+  * **ConvergenceDatabaseInitializer connection logic ([#251](https://github.com/convergencelabs/convergence-project/issues/251))**: The initial connection retry logic for connecting to OrientDB on server initialization was fixed to avoid a spurious exception.
+
+#### Admin Console
+  * **SideNav Background Improvement ([#254](https://github.com/convergencelabs/convergence-project/issues/254))**: The CSS for the SideNavigation menu background was fixed in the production build.
+
+
 
 ## 1.0.0-rc.11 (Jul 13, 2021)
 [1.0.0-rc.11 Release Milestone](https://github.com/convergencelabs/convergence-project/milestone/12?closed=1)

@@ -5,10 +5,10 @@ This page outlines the high level feature Road Map for the next several releases
 
 [See here](https://github.com/convergencelabs/convergence-project/milestones) for the most up-to-date information on where issues are bucketed and when they are slated for release.
 
-## 1.0.0-rc.11
+## 1.0.0-rc.13
   * **Experimental Rich Text Support**: Basic rich text support for editors like Quill, Draft, CK Editor, etc.
   
-## 1.0.0-rc.12
+## 1.0.0-rc.14
   * **Model / Collection Permissions Refactor**: Model and collection permissions do not use the standard permissions system, this will be migrated.
   * **API Clean Up**: The API will be thoroughly scrubbed for consistency. This may involve minor breaking changes, prior to 1.0.0.
   * **Model Web Hooks**: The ability for the server to initialize and save a model by making a REST call to an external system.
